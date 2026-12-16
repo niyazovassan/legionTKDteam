@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Legion Taekwondo Team</title>
+<meta name="description" content="Legion Taekwondo Team — таеквондо WT в Алматы. Тренер Асан Ниязов, мастер спорта РК, 5 дан. Первая тренировка бесплатно.">
+<style>
+:root{
+  --bg:#f2f2f7; --text:#0b0b10; --sub:rgba(60,60,67,.68);
+  --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.78);
+  --edge:rgba(255,255,255,.9); --line:rgba(60,60,67,.14);
+  --red:#ff3b30; --blue:#0a84ff; --shadow:0 10px 40px rgba(20,20,60,.10);
+  --blob1:#ff6b5e; --blob2:#5ab0ff; --blob3:#c9a7ff;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000; --text:#f5f5f7; --sub:rgba(235,235,245,.62);
+    --glass:rgba(40,40,48,.55); --glass-strong:rgba(58,58,68,.72);
+    --edge:rgba(255,255,255,.16); --line:rgba(255,255,255,.12);
+    --shadow:0 10px 40px rgba(0,0,0,.5);
+    --blob1:#a3231b; --blob2:#124f9c; --blob3:#4b2a85;
+  }
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.45;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(40vmax 40vmax at 10% 5%,var(--blob1),transparent 65%),
+    radial-gradient(45vmax 45vmax at 95% 25%,var(--blob2),transparent 65%),
+    radial-gradient(40vmax 40vmax at 40% 100%,var(--blob3),transparent 65%);
+  opacity:.75;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);
+  border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shadow),inset 0 1px 0 var(--edge);
+}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
+
+/* nav */
+.nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;
+  display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;max-width:calc(100% - 24px)}
+.nav b{font-weight:700;letter-spacing:-.01em;margin-right:10px;white-space:nowrap}
+.nav a.l{padding:8px 13px;border-radius:999px;font-size:15px;color:var(--sub);transition:background .2s,color .2s}
+.nav a.l:hover{background:var(--line);color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;
+  padding:13px 24px;border-radius:999px;background:var(--blue);color:#fff;border:0;cursor:pointer;
+  box-shadow:0 6px 20px rgba(10,132,255,.35);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.s{padding:9px 16px;font-size:15px}
+.btn.g{background:var(--glass-strong);color:var(--text);box-shadow:none;border:1px solid var(--edge)}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 120px}
+.hero h1{font-size:clamp(46px,10vw,104px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.hero p{font-size:clamp(18px,2.4vw,24px);color:var(--sub);max-width:34ch;margin:22px 0 32px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;font-size:15px;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:#30d158;box-shadow:0 0 0 4px rgba(48,209,88,.25);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(48,209,88,0)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
+
+.hero{grid-template-columns:1fr;gap:36px}
+.hero-photo{padding:8px;overflow:hidden;aspect-ratio:4/3}
+.hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:22px;display:block}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr}.hero-photo{aspect-ratio:4/5}}
+.photo{padding:8px;overflow:hidden;margin-bottom:16px}
+.photo img{width:100%;max-height:420px;object-fit:cover;border-radius:22px;display:block}
+/* sections */
+section{padding:56px 0}
+h2{font-size:clamp(32px,5.5vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-bottom:10px}
+.lead{color:var(--sub);font-size:18px;max-width:52ch;margin-bottom:28px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{padding:26px}
+.card h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.card p,.card li{color:var(--sub);font-size:16px}
+.card ul{list-style:none;padding:0;display:grid;gap:10px}
+.card li{padding-left:26px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),#ff9f0a)}
+
+/* coach */
+.coach{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.coach{grid-template-columns:.9fr 1.1fr}}
+.me{padding:30px;display:flex;flex-direction:column;gap:14px}
+.avatar{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--red),var(--blue));box-shadow:0 8px 24px rgba(10,132,255,.3)}
+.avatar{overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.me .avatar{width:112px;height:112px;font-size:40px}
+.me h3{font-size:30px;letter-spacing:-.03em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 13px;border-radius:999px;font-size:14px;font-weight:600;background:var(--glass-strong);border:1px solid var(--edge)}
+
+/* stats */
+.stat{padding:24px;text-align:left}
+.stat b{display:block;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;
+  background:linear-gradient(135deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:8px;color:var(--sub);font-size:15px}
+
+/* price */
+.price{padding:28px;display:flex;flex-direction:column;gap:6px}
+.price .age{color:var(--sub);font-size:15px;min-height:22px}
+.price strong{font-size:34px;letter-spacing:-.03em;margin:8px 0 16px}
+.price small{font-size:16px;font-weight:500;color:var(--sub)}
+.price .btn{margin-top:auto}
+.price.hot{background:linear-gradient(160deg,rgba(255,59,48,.22),rgba(10,132,255,.22)),var(--glass)}
+
+/* athletes */
+.ath{padding:24px;display:flex;gap:16px;align-items:flex-start}
+.ath .avatar{width:56px;height:56px;font-size:22px;flex:none}
+.ath h3{font-size:19px;margin-bottom:2px}
+.ath .who{color:var(--blue);font-size:14px;font-weight:600;margin-bottom:8px}
+
+/* reviews: horizontal snap */
+.rev{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 20px;margin:0 -20px;scrollbar-width:none}
+.rev::-webkit-scrollbar{display:none}
+.rev figure{flex:0 0 min(86%,360px);scroll-snap-align:center;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rev blockquote{font-size:17px;line-height:1.45}
+.rev figcaption{margin-top:auto;font-weight:600;color:var(--sub)}
+.stars{color:#ff9f0a;letter-spacing:2px}
+
+/* contact */
+.contact{padding:34px;display:grid;gap:22px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.big{font-size:clamp(26px,5vw,40px);font-weight:700;letter-spacing:-.03em}
+footer{text-align:center;color:var(--sub);font-size:14px;padding:30px 20px 140px}
+
+/* mobile tab bar */
+.tabs{display:none}
+@media(max-width:720px){
+  .nav .l{display:none}
+  .nav{padding:6px 6px 6px 16px;gap:12px;justify-content:space-between;width:calc(100% - 24px)}
+  .tabs{display:flex;position:fixed;left:50%;transform:translateX(-50%);z-index:20;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:999px;gap:2px;width:calc(100% - 28px);max-width:420px}
+  .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:999px;font-size:11px;font-weight:600;color:var(--sub)}
+  .tabs a:active,.tabs a:hover{background:var(--line);color:var(--blue)}
+  .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+}
+</style>
+</head>
+<body>
+
+<header class="nav glass">
+  <b>Legion</b>
+  <a class="l" href="#about">Тренер</a>
+  <a class="l" href="#place">Зал</a>
+  <a class="l" href="#price">Цены</a>
+  <a class="l" href="#reviews">Отзывы</a>
+  <a class="l" href="#contact">Контакты</a>
+  <a class="btn s" href="tel:+77072204507">Позвонить</a>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero" id="home">
+    <div>
+      <div class="pill glass"><span class="dot"></span>Первая тренировка бесплатно</div>
+      <h1>Legion<br>Taekwondo<br>Team</h1>
+      <p>Таеквондо WT в Алматы для детей от 5 лет и взрослых. Тренирует мастер спорта РК.</p>
+      <div class="row">
+        <a class="btn" href="https://api.whatsapp.com/send?phone=77072204507&text=%D0%94%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D1%8F%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D0%B2%D0%BE%D0%B4%D1%83%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D1%8F">Записаться на пробное</a>
+        <a class="btn g" href="#price">Смотреть цены</a>
+      </div>
+    </div>
+    <div class="glass hero-photo"><img src="images/legion11.jpg" alt="Команда Legion Taekwondo Team"></div>
+  </div>
+
+  <section id="stats">
+    <div class="grid g4">
+      <div class="glass stat"><b>24</b><span>года команде Legion</span></div>
+      <div class="glass stat"><b>23</b><span>командных места по медальному зачёту</span></div>
+      <div class="glass stat"><b>119</b><span>учеников</span></div>
+      <div class="glass stat"><b>2 ч</b><span>длительность тренировки</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>Ваш тренер</h2>
+    <p class="lead">Профессиональное обучение таеквондо и участие в соревнованиях на местном и международном уровне.</p>
+    <div class="coach">
+      <div class="glass me">
+        <div class="avatar"><img src="images/25122006.jpg" alt="Асан Ниязов" loading="lazy"></div>
+        <h3>Асан Ниязов</h3>
+        <p style="color:var(--sub)">Тренер команды</p>
+        <div class="chips">
+          <span class="chip">Мастер спорта РК</span>
+          <span class="chip">5 дан WT</span>
+          <span class="chip">Хапкидо, 1 дан</span>
+        </div>
+        <a class="btn g" style="align-self:flex-start" href="https://instagram.com/niyazov.assan">@niyazov.assan в Instagram</a>
+      </div>
+      <div class="glass card">
+        <h3>Достижения</h3>
+        <ul>
+          <li>Чемпион РК 2008 и 2013 (керуги)</li>
+          <li>Бронзовый призёр РК 2010 (керуги)</li>
+          <li>Победитель Кубка РК 2017 (пумсэ)</li>
+          <li>Бронза Korea Open 2014 и Chuncheon Open</li>
+          <li>Серебро и бронза USA Open</li>
+          <li>Многократный победитель и призёр международных соревнований</li>
+        </ul>
+        <h3 style="margin-top:22px">Образование</h3>
+        <ul>
+          <li>Университет Международного Бизнеса (бакалавриат)</li>
+          <li>Казахская Академия Спорта и Туризма (магистратура)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid g2">
+      <div class="glass card">
+        <h3>Соревнования</h3>
+        <p>Мы тренируемся целенаправленно, чтобы показывать высокие результаты. Интенсивные тренировки с разными техниками и стратегиями готовят команду к национальным и международным турнирам.</p>
+      </div>
+      <div class="glass card">
+        <h3>Дух команды</h3>
+        <p>Ежегодные аттестации поясов, упор на дисциплину, упорство и спортивный дух. Наша цель — вырастить спортсменов, которые станут примером для окружающих.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="place">
+    <h2>Где тренируемся</h2>
+    <div class="glass photo"><img src="images/work111.jpg" alt="Зал Pyramid Team" loading="lazy"></div>
+    <div class="glass card" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+      <div>
+        <h3>Pyramid Team</h3>
+        <p>Алматы, проспект Сейфуллина 499/131, цокольный этаж</p>
+      </div>
+      <a class="btn" href="tel:+77072204507">Записаться</a>
+    </div>
+  </section>
+
+  <section id="price">
+    <h2>Цены</h2>
+    <p class="lead">Присоединяйтесь к команде Legion уже сегодня.</p>
+    <div class="grid g4">
+      <div class="glass price hot">
+        <h3>Пробное занятие</h3><div class="age">Одно занятие</div>
+        <strong>Бесплатно</strong>
+        <a class="btn" href="tel:+77072204507">Записаться</a>
+      </div>
+      <div class="glass price">
+        <h3>Младшая группа</h3><div class="age">От 5 до 14 лет</div>
+        <strong>15 000 ₸ <small>/ месяц</small></strong>
+        <a class="btn g" href="tel:+77072204507">Записаться</a>
+      </div>
+      <div class="glass price">
+        <h3>Старшая группа</h3><div class="age">От 14 лет</div>
+        <strong>15 000 ₸ <small>/ месяц</small></strong>
+        <a class="btn g" href="tel:+77072204507">Записаться</a>
+      </div>
+      <div class="glass price">
+        <h3>Индивидуально</h3><div class="age">Персональная тренировка</div>
+        <strong>5 000 ₸ <small>/ занятие</small></strong>
+        <a class="btn g" href="tel:+77072204507">Записаться</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2>Лучшие спортсмены</h2>
+    <p class="lead">Ученики Legion, которые уже добились результатов. <a href="https://www.instagram.com/legion_tkdteam/" style="color:var(--blue)">Instagram команды</a></p>
+    <div class="grid g2">
+      <div class="glass ath"><div class="avatar"><img src="images/21122006.jpg" alt="Азим Ниязов" loading="lazy"></div><div>
+        <h3>Азим Ниязов</h3><div class="who">Взрослые · <a href="https://www.instagram.com/azim.niyazov/">@azim.niyazov</a></div>
+        <p style="color:var(--sub)">4 дан. Чемпион РК, серебряный призёр Чемпионата мира (ISF) и Korea Open, многократный призёр международных и республиканских турниров.</p></div></div>
+      <div class="glass ath"><div class="avatar"><img src="images/26122006.jpg" alt="Алиса Шикалова" loading="lazy"></div><div>
+        <h3>Алиса Шикалова</h3><div class="who">Дети</div>
+        <p style="color:var(--sub)">Кандидат в мастера спорта РК, многократный победитель и призёр международных и республиканских турниров.</p></div></div>
+      <div class="glass ath"><div class="avatar"><img src="images/23122006SAB.jpg" alt="Сабина Таирова" loading="lazy"></div><div>
+        <h3>Сабина Таирова</h3><div class="who">Взрослые · <a href="https://www.instagram.com/sabikkkowa/">@sabikkkowa</a></div>
+        <p style="color:var(--sub)">3 дан. Чемпионка Казахстана, участница Чемпионата мира среди кадетов, многократный призёр турниров.</p></div></div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>Что говорят родители</h2>
+    <div class="rev">
+      <figure class="glass"><div class="stars">★★★★★</div><blockquote>«Молодой и перспективный тренер. На тренировку ходим как на праздник. У ребёнка после тренировки остаётся много положительных эмоций и впечатлений. В результате ребёнок подтянулся не только физически, но и в учёбе. Рекомендую всем!»</blockquote><figcaption>Александр</figcaption></figure>
+      <figure class="glass"><div class="stars">★★★★★</div><blockquote>«Люблю, как тренер в команде настаивают на том, чтобы каждый спортсмен помогал другим в улучшении своих навыков.»</blockquote><figcaption>Ирина</figcaption></figure>
+      <figure class="glass"><div class="stars">★★★★★</div><blockquote>«Индивидуальный подход к каждому ребёнку, быстрое достижение результатов. Рекомендую всем.»</blockquote><figcaption>Борис</figcaption></figure>
+      <figure class="glass"><div class="stars">★★★★★</div><blockquote>«Молодой, очень профессиональный тренер, умеет заинтересовать и увлечь ребёнка. Ребёнок ждёт каждой тренировки с нетерпением, и очень приятно, что тренер для него стал авторитетом. Мы рады, что у нас такой замечательный тренер.»</blockquote><figcaption>Инесса</figcaption></figure>
+      <figure class="glass"><div class="stars">★★★★★</div><blockquote>«Команда очень дружелюбная и поддерживающая друг друга. Это заметно как на тренировках, так и во время соревнований.»</blockquote><figcaption>Владимир</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="glass contact">
+      <h2 style="margin:0">Есть вопросы?</h2>
+      <a class="big" href="tel:+77072204507">+7 707 220 45 07</a>
+      <a href="mailto:niyazovassan@gmail.com" style="color:var(--sub)">niyazovassan@gmail.com</a>
+      <div class="links">
+        <a class="btn" href="https://api.whatsapp.com/send?phone=77072204507">WhatsApp</a>
+        <a class="btn g" href="https://t.me/NiyazovAssan">Telegram</a>
+        <a class="btn g" href="https://www.instagram.com/legion_tkdteam/">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>© Legion Taekwondo Team, Алматы</footer>
+
+<nav class="tabs glass" aria-label="Разделы">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Главная</a>
+  <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Тренер</a>
+  <a href="#price"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18"/></svg>Цены</a>
+  <a href="#reviews"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Отзывы</a>
+  <a href="#contact"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></svg>Связь</a>
+</nav>
+
+</body>
+</html>
